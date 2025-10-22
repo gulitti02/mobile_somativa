@@ -12,6 +12,10 @@ class RegisterView extends StatefulWidget {
 class _RegisterViewState extends State<RegisterView> {
   final _email = TextEditingController();
   final _pass = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+  String? _emailError;
+  String? _passError;
+  bool _obscure = true;
 
   @override
   Widget build(BuildContext context) {
@@ -20,43 +24,97 @@ class _RegisterViewState extends State<RegisterView> {
       appBar: AppBar(title: const Text('Registrar')),
       body: Padding(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TextField(
-              controller: _email,
-              decoration: const InputDecoration(labelText: 'Email'),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _pass,
-              decoration: const InputDecoration(labelText: 'Senha'),
-              obscureText: true,
-            ),
-            const SizedBox(height: 16),
-            auth.isLoading
-                ? const CircularProgressIndicator()
-                : ElevatedButton(
-                    onPressed: () async {
-                      final navigator = Navigator.of(context);
-                      final messenger = ScaffoldMessenger.of(context);
-                      final ok = await auth.register(
-                        _email.text.trim(),
-                        _pass.text.trim(),
-                      );
-                      if (ok) {
-                        navigator.pushReplacement(
-                          MaterialPageRoute(builder: (_) => const HomeView()),
-                        );
-                      } else {
-                        messenger.showSnackBar(
-                          const SnackBar(content: Text('Erro ao registrar')),
-                        );
-                      }
-                    },
-                    child: const Text('Criar Conta'),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              TextFormField(
+                controller: _email,
+                keyboardType: TextInputType.emailAddress,
+                decoration: InputDecoration(
+                  labelText: 'Email',
+                  errorText: _emailError,
+                ),
+                validator: (v) {
+                  if (v == null || v.trim().isEmpty) {
+                    return 'Digite um email';
+                  }
+                  final emailRegex = RegExp(r"^[^@\s]+@[^@\s]+\.[^@\s]+$");
+                  if (!emailRegex.hasMatch(v.trim())) {
+                    return 'Digite um email válido';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 8),
+              TextFormField(
+                controller: _pass,
+                decoration: InputDecoration(
+                  labelText: 'Senha',
+                  errorText: _passError,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _obscure ? Icons.visibility_off : Icons.visibility,
+                    ),
+                    onPressed: () => setState(() => _obscure = !_obscure),
                   ),
-          ],
+                ),
+                obscureText: _obscure,
+                validator: (v) {
+                  if (v == null || v.isEmpty) {
+                    return 'Digite uma senha';
+                  }
+                  if (v.length < 6) {
+                    return 'Digite uma senha com no mínimo 6 caracteres';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: auth.isLoading
+                    ? null
+                    : () async {
+                        setState(() {
+                          _emailError = null;
+                          _passError = null;
+                        });
+                        if (!_formKey.currentState!.validate()) return;
+                        final navigator = Navigator.of(context);
+                        final messenger = ScaffoldMessenger.of(context);
+                        final error = await auth.register(
+                          _email.text.trim(),
+                          _pass.text.trim(),
+                        );
+                        if (error == null) {
+                          navigator.pushReplacement(
+                            MaterialPageRoute(builder: (_) => const HomeView()),
+                          );
+                        } else {
+                          final lower = error.toLowerCase();
+                          if (lower.contains('email')) {
+                            setState(() => _emailError = error);
+                          } else if (lower.contains('senha') ||
+                              lower.contains('password')) {
+                            setState(() => _passError = error);
+                          } else {
+                            messenger.showSnackBar(
+                              SnackBar(content: Text(error)),
+                            );
+                          }
+                        }
+                      },
+                child: auth.isLoading
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('Criar Conta'),
+              ),
+            ],
+          ),
         ),
       ),
     );
