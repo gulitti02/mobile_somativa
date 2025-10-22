@@ -1,7 +1,6 @@
 import 'package:geolocator/geolocator.dart';
 
 class LocationService {
-  // Work location (example) - replace with real coordinates
   static const double workLat = -23.550520;
   static const double workLng = -46.633308;
   static const double allowedMeters = 100.0;

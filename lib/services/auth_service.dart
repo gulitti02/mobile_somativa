@@ -3,8 +3,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
-  /// Returns the created/signed-in [User] on success.
-  /// On failure throws [Exception] with a user-friendly message.
   Future<User?> login(String email, String password) async {
     try {
       final cred = await _auth.signInWithEmailAndPassword(
@@ -48,7 +46,7 @@ class AuthService {
       case 'too-many-requests':
         return 'Muitas tentativas; tente novamente mais tarde';
       case 'operation-not-allowed':
-        return 'Operação não per mitida';
+        return 'Operação não permitida';
       default:
         return e.message ?? 'Erro de autenticação';
     }

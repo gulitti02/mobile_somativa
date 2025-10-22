@@ -1,4 +1,3 @@
-// Simple result wrapper
 class Result {
   final bool success;
   final String message;

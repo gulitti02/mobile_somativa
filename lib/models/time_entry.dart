@@ -1,4 +1,3 @@
-// Minimal model for a time entry
 class TimeEntry {
   final String id;
   final String userId;

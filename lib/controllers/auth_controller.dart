@@ -2,13 +2,11 @@ import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import '../models/user_model.dart';
 
-// Simple auth controller using AuthService. Keeps minimal state for UI.
 class AuthController extends ChangeNotifier {
   final AuthService _service = AuthService();
   UserModel? currentUser;
   bool isLoading = false;
 
-  /// Attempts login. Returns null on success, or an error message on failure.
   Future<String?> login(String email, String password) async {
     isLoading = true;
     notifyListeners();
@@ -27,7 +25,6 @@ class AuthController extends ChangeNotifier {
     }
   }
 
-  /// Attempts register. Returns null on success, or an error message on failure.
   Future<String?> register(String email, String password) async {
     isLoading = true;
     notifyListeners();

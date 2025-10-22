@@ -3,6 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
 import 'views/login_view.dart';
 import 'controllers/auth_controller.dart';
+import 'controllers/time_entry_controller.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -17,7 +18,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => AuthController())],
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthController()),
+        ChangeNotifierProvider(create: (_) => TimeEntryController()),
+      ],
       child: MaterialApp(
         title: 'Mobile Somativa',
         theme: ThemeData(

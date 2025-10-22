@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../services/location_service.dart';
-// models not required here (kept minimal)
 
-// Controller that handles registration of time entries.
 class TimeEntryController extends ChangeNotifier {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final LocationService _location = LocationService();
   bool isLoading = false;
   String? error;
 
-  // Register a time entry for a given userId.
   Future<bool> registerTimeEntry(String userId) async {
     isLoading = true;
     notifyListeners();
@@ -38,7 +35,6 @@ class TimeEntryController extends ChangeNotifier {
     }
   }
 
-  // Stream of last time entry for a user
   Stream<DocumentSnapshot<Map<String, dynamic>>?> getLast(String userId) {
     return _firestore
         .collection('time_entries')

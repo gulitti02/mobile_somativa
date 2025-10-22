@@ -1,4 +1,3 @@
-// Minimal user model
 class UserModel {
   final String id;
   final String email;
