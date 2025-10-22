@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "946712459317",
+    "project_id": "mobile-somativa",
+    "storage_bucket": "mobile-somativa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:946712459317:android:236af42f529c080b44597c",
+        "android_client_info": {
+          "package_name": "com.mobile_somativa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYdnEToDZoJx40-fOLhxV1a2pDsHLcnPM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
